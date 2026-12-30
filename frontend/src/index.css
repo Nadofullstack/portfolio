@@ -1,0 +1,70 @@
+:root {
+  /* Couleurs du portfolio */
+  --color-primary: #3D3563;
+  --color-accent: #C4B5FD;
+  --color-surface:#FBFAFF;
+
+
+
+
+  /* Couleurs dérivées */
+  --color-text: var(--color-primary);
+  --color-text-muted: color-mix(in srgb, var(--color-primary) 70%, transparent);
+  --color-border: color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+  /* Typographie */
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Espacements et mise en page */
+  --container-width: 1120px;
+  --header-height: 72px;
+  --radius: 12px;
+
+  font: 16px/1.6 var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+}

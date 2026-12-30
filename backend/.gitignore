@@ -1,0 +1,5 @@
+node_modules
+dist
+# Contient tes mots de passe : ne jamais le mettre sur GitHub
+.env
+sauvegarde-sqlite/

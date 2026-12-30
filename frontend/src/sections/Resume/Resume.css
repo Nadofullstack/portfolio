@@ -1,0 +1,10 @@
+.resume {
+  background: color-mix(in srgb, var(--color-primary) 3%, transparent);
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}

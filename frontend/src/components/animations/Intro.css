@@ -1,0 +1,53 @@
+/* Écran d'introduction : couvre toute la page */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--color-accent) 12%, var(--color-primary)) 0%,
+    var(--color-primary) 60%
+  );
+}
+
+.intro__logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.intro__letter {
+  font-size: 6.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-accent);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.intro__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  pointer-events: none;
+}
+
+.intro__name {
+  color: var(--color-surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
