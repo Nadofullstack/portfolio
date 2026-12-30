@@ -4,8 +4,8 @@
   --color-accent: #7C3AED;       /* accent sur les zones claires : boutons, liens, badges */
   --color-accent-light: #A78BFA; /* accent sur les zones sombres : intro, menu, accueil */
   --color-surface: #FAFAFF;      /* fond clair des sections */
-
-  /* Couleurs dérivées */
+ --color-night: #0B0A16;        /* fond très sombre de l'accueil et du menu */
+/*Couleurs dérivées */
   --color-text: var(--color-primary);
   --color-text-muted: color-mix(in srgb, var(--color-primary) 70%, transparent);
   --color-border: color-mix(in srgb, var(--color-primary) 12%, transparent);

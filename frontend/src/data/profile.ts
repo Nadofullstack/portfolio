@@ -2,6 +2,9 @@
 export const profile = {
   name: 'Nadège Houefa DJOSSOU',
   role: 'Développeuse web full-stack en alternance',
+  // Grand titre de l'accueil : première ligne en blanc, deuxième en dégradé
+  heroTitle: 'Développeuse',
+  heroHighlight: 'full-stack',
   // Affiché en badge au-dessus de ton nom
   status: '2e année en alternance · Highfive',
   tagline:

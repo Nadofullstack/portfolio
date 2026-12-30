@@ -3,7 +3,9 @@
   top: 0;
   z-index: 10;
   height: var(--header-height);
-  background: var(--color-primary);
+  background: color-mix(in srgb, var(--color-night) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-surface) 8%, transparent);
   color: var(--color-surface);
 }
 
