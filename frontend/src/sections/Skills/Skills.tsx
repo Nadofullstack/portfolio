@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
 import Reveal from '../../components/animations/Reveal'
+import SectionHeader from '../../components/ui/SectionHeader'
 import { fadeUp, stagger, viewportOnce } from '../../components/animations/variants'
 import { skills } from '../../data/skills'
 import './Skills.css'
@@ -14,12 +15,7 @@ function Skills() {
   return (
     <section id="competences" className="section skills">
       <div className="container">
-        <Reveal className="skills__header">
-          <span className="skills__badge">Mes compétences</span>
-          <h2 className="skills__title">
-            Mon <span>expertise</span>
-          </h2>
-        </Reveal>
+        <SectionHeader badge="Mes compétences" title="Mon" highlight="expertise" />
 
         <motion.div
           className="skills__grid"

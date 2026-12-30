@@ -1,11 +1,9 @@
 :root {
-  /* Couleurs du portfolio */
-  --color-primary: #3D3563;
-  --color-accent: #C4B5FD;
-  --color-surface:#FBFAFF;
-
-
-
+  /* Couleurs du portfolio : palette « Violet nuit » */
+  --color-primary: #1E1B4B;      /* fond sombre (menu, accueil) et texte */
+  --color-accent: #7C3AED;       /* accent sur les zones claires : boutons, liens, badges */
+  --color-accent-light: #A78BFA; /* accent sur les zones sombres : intro, menu, accueil */
+  --color-surface: #FAFAFF;      /* fond clair des sections */
 
   /* Couleurs dérivées */
   --color-text: var(--color-primary);

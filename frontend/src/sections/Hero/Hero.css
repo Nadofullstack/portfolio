@@ -1,4 +1,6 @@
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: calc(100svh - var(--header-height));
   display: flex;
   align-items: center;
@@ -6,19 +8,149 @@
   color: var(--color-surface);
 }
 
+/* Le texte passe au-dessus du fond animé */
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Fond animé ---------- */
+.code-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Grille discrète, qui s'efface vers les bords */
+.code-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-surface) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-surface) 4%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 50%, black 30%, transparent 85%);
+}
+
+/* Assombrit le côté gauche pour garder le texte lisible */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    color-mix(in srgb, var(--color-primary) 85%, transparent) 35%,
+    transparent 70%
+  );
+}
+
+.code-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.code-bg__glow--a {
+  top: 10%;
+  right: 10%;
+  width: 420px;
+  height: 420px;
+  background: color-mix(in srgb, var(--color-accent-light) 35%, transparent);
+}
+
+.code-bg__glow--b {
+  bottom: -10%;
+  right: 35%;
+  width: 360px;
+  height: 360px;
+  background: color-mix(in srgb, #06b6d4 25%, transparent);
+}
+
+.code-bg__snippet {
+  position: absolute;
+  white-space: nowrap;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-surface) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 8%, transparent);
+}
+
+.code-bg__snippet--accent { color: var(--color-accent-light); }
+.code-bg__snippet--cyan { color: #22d3ee; }
+.code-bg__snippet--light { color: var(--color-surface); }
+.code-bg__snippet--amber { color: #fbbf24; }
+
+/* Ligne qui s'écrit, en bas à droite */
+.code-bg__typing {
+  position: absolute;
+  right: 8%;
+  bottom: 22%;
+  display: flex;
+  align-items: center;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 1rem;
+  color: var(--color-accent-light);
+  opacity: 0.7;
+}
+
+.code-bg__typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: code-typing 7s steps(31) infinite;
+}
+
+.code-bg__caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.2em;
+  margin-left: 2px;
+  background: var(--color-accent-light);
+  animation: code-caret 0.9s steps(1) infinite;
+}
+
+@keyframes code-typing {
+  0% { width: 0; }
+  45%, 80% { width: 31ch; }
+  100% { width: 0; }
+}
+
+@keyframes code-caret {
+  50% { opacity: 0; }
+}
+
+/* Sur mobile : fond plus discret */
+@media (max-width: 768px) {
+  .code-bg { opacity: 0.5; }
+  .code-bg__typing { display: none; }
+}
+
+/* Animations désactivées si le visiteur l'a demandé */
+@media (prefers-reduced-motion: reduce) {
+  .code-bg__typing-text { animation: none; width: auto; }
+  .code-bg__caret { animation: none; }
+}
+
 .hero__status {
   display: inline-block;
   margin-bottom: 24px;
   padding: 6px 16px;
   border-radius: 999px;
-  border: 1px solid var(--color-accent);
-  color: var(--color-accent);
+  border: 1px solid var(--color-accent-light);
+  color: var(--color-accent-light);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .hero__hello {
-  color: var(--color-accent);
+  color: var(--color-accent-light);
   font-weight: 600;
 }
 
@@ -44,4 +176,28 @@
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 32px;
+}
+
+/* Boutons de l'accueil : accent clair, lisible sur le fond sombre */
+.hero .btn {
+  border-color: var(--color-accent-light);
+}
+
+.hero .btn--primary {
+  background: var(--color-accent-light);
+  color: var(--color-primary);
+}
+
+.hero .btn--primary:hover {
+  background: transparent;
+  color: var(--color-accent-light);
+}
+
+.hero .btn--outline {
+  color: var(--color-accent-light);
+}
+
+.hero .btn--outline:hover {
+  background: var(--color-accent-light);
+  color: var(--color-primary);
 }

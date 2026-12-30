@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import Button from '../../components/ui/Button'
 import { fadeUp, stagger } from '../../components/animations/variants'
 import { profile } from '../../data/profile'
+import CodeBackground from './CodeBackground'
 import './Hero.css'
 
 interface HeroProps {
@@ -12,6 +13,8 @@ interface HeroProps {
 function Hero({ ready }: HeroProps) {
   return (
     <section id="accueil" className="hero">
+      <CodeBackground />
+
       {/* Les éléments apparaissent l'un après l'autre, pendant que l'intro remonte */}
       <motion.div
         className="container hero__inner"
